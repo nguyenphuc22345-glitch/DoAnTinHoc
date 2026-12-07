@@ -1,11 +1,10 @@
-
 #include <iostream>
 #include <string>
-
 #include "thuvien.h"
 #include "CayAVL.h"
 #include "Skewheap.h"
 #include "hashtable.h"
+#include "luutru.h"
 
 using namespace std;
 
@@ -19,6 +18,21 @@ AVLNode* rootAVL = NULL;
 SkewNode* rootHeap = NULL;
 hashNode* bangBam[HASH_SIZE];
 
+void dungLaiCauTruc() {
+    clear(rootAVL);
+    clearSH(rootHeap);
+    giaiPhongHash(bangBam);
+    rootAVL = NULL;
+    rootHeap = NULL;
+
+    for (int i = 0; i < soSach; i++) {
+        if (ds[i].tonTai) {
+            rootAVL = themSach(rootAVL, ds, i);
+            rootHeap = themSkewheap(rootHeap, ds, i);
+            themhash(bangBam, ds, i);
+        }
+    }
+}
 // Them sach
 void themSach() {
     if (soSach >= MAX) {
@@ -57,7 +71,7 @@ void themSach() {
     cin >> ds[i].Priority;
 
     cin.ignore(1000, '\n');
-    ds[i].tonTai=true;
+    ds[i].tonTai = true;
 
     if (ds[i].soLuong < 0) {
         cout << "\nDu lieu khong hop le!";
@@ -68,14 +82,15 @@ void themSach() {
     rootAVL = themSach(rootAVL, ds, i);
 
     // Them vao Skew Heap
-    rootHeap = themSkewheap(rootHeap, ds, i);
+    rootHeap = themSkewheap(rootHeap,ds, i);
 
     // Them vao Hash Table
-        themhash(bangBam, ds, i);
+    themhash(bangBam, ds, i);
 
     soSach++;
 
     cout << "\nThem sach thanh cong!";
+    ghiFileVanBan(ds, soSach);
 }
 
 // Tim sach theo ma
@@ -138,7 +153,7 @@ void xoaSach() {
 
     // Tao lai Heap sau khi xoa sach
     clearSH(rootHeap);
-    rootHeap = taoLaiSkewHeap(ds,soSach);
+    rootHeap = taoLaiSkewHeap(ds, soSach);
 
     for (int j = 0; j < soSach; j++) {
         if (ds[j].tonTai) {
@@ -147,12 +162,14 @@ void xoaSach() {
     }
 
     cout << "\nXoa sach thanh cong!";
+    ghiFileVanBan(ds, soSach);
 }
 
 // Menu
 int main() {
     khoiTaoHash(bangBam);
-
+    docFileVanBan(ds, soSach);
+    dungLaiCauTruc();
     int chon;
 
     do {
@@ -163,6 +180,8 @@ int main() {
         cout << "\n4. Hien thi sach theo AVL";
         cout << "\n5. Hien thi Skew Heap";
         cout << "\n6. Hien thi Hash Table";
+        cout << "\n7. Luu file txt";
+        cout << "\n8. Doc lai file txt";
         cout << "\n0. Thoat";
         cout << "\n======================================";
 
@@ -194,8 +213,12 @@ int main() {
         case 6:
             hienThiHashTable();
             break;
-
+        case 7: ghiFileVanBan(ds, soSach); break;
+        case 8:
+            docFileVanBan(ds, soSach);
+            dungLaiCauTruc();
         case 0:
+            ghiFileVanBan(ds, soSach);
             cout << "\nKet thuc chuong trinh!";
             break;
 
@@ -204,8 +227,6 @@ int main() {
         }
 
     } while (chon != 0);
-
-    // Giai phong bo nho
     clear(rootAVL);
     clearSH(rootHeap);
     giaiPhongHash(bangBam);
