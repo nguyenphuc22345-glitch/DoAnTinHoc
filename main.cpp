@@ -53,17 +53,13 @@ void themSach() {
     cout << "So luong: ";
     cin >> ds[i].soLuong;
 
-    cout << "So luong con lai: ";
-    cin >> ds[i].conlai;
-
     cout << "Priority: ";
     cin >> ds[i].Priority;
 
     cin.ignore(1000, '\n');
+    ds[i].tonTai=true;
 
-    if (ds[i].soLuong < 0 ||
-        ds[i].conlai < 0 ||
-        ds[i].conlai > ds[i].soLuong) {
+    if (ds[i].soLuong < 0) {
         cout << "\nDu lieu khong hop le!";
         return;
     }
