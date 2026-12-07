@@ -1,4 +1,5 @@
-#define hashtable.h
+#ifndef hashtable_h
+#define hashtable_h
 #define HASH_SIZE 101
 #include "thuvien.h"
 #include <string>
@@ -111,3 +112,5 @@ void giaiPhongHash(hashNode* bangBam[]) {
         bangBam[i] = NULL;
     }
 }
+
+#endif
