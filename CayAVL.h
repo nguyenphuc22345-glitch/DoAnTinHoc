@@ -1,5 +1,5 @@
-
-#define CayAVL.h
+#ifndef CayAVL_h
+#define CayAVL_h
 #include <iostream>
 #include "thuvien.h"
 using namespace std;
@@ -205,5 +205,5 @@ void clear(AVLNode* node)
 
 
 
-
+#endif
 
