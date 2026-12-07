@@ -39,13 +39,13 @@ void themSach() {
     }
 
     cout << "Ten sach: ";
-    cin >> ds[i].tieuDe;
+    getline(cin, ds[i].tieuDe);
 
     cout << "Tac gia: ";
-    cin >> ds[i].tacGia;
+    getline(cin, ds[i].tacGia);
 
     cout << "Nha xuat ban: ";
-    cin >> ds[i].nhaXuatBan;
+    getline(cin, ds[i].nhaXuatBan);
 
     cout << "Nam xuat ban: ";
     cin >> ds[i].namPhatHanh;
