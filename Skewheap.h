@@ -1,3 +1,4 @@
+#ifndef Skewheap_h
 #define Skewheap_h
 #include <iostream>
 #include "thuvien.h"
@@ -81,8 +82,8 @@ void clearSH(SkewNode* h)
 	if (h == NULL)
 		return;
 
-	clear(h->left);
-	clear(h->right);
+	clearSH(h->left);
+	clearSH(h->right);
 
 	delete h;
 }
@@ -96,3 +97,4 @@ SkewNode* taoLaiSkewHeap(Sach ds[],int n) {
 	return root;
 }
 
+#endif
