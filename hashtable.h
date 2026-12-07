@@ -1,6 +1,7 @@
 #ifndef hashtable_h
 #define hashtable_h
 #define HASH_SIZE 101
+#include <iostream>
 #include "thuvien.h"
 #include <string>
 using namespace std;
