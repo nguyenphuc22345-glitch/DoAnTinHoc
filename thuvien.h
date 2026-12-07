@@ -1,4 +1,5 @@
-#define thuvien.h
+#ifndef thuvien_h
+#define thuvien_h
 #include <iostream>
 #include <string>
 using namespace std;
@@ -51,5 +52,7 @@ void hienThi( const Sach& s){
 	cout<<"\nNha Xuat Ban: "<<s.nhaXuatBan;
 	cout<<"\nNam Phat Hanh: "<<s.namPhatHanh;
 	cout<<"\nSo Luong: "<<s.soLuong;
+
+#endif
 }
 	
