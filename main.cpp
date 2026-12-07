@@ -91,6 +91,7 @@ void themSach() {
 
     cout << "\nThem sach thanh cong!";
     ghiFileVanBan(ds, soSach);
+    ghiFileNhiPhan(ds, soSach);
 }
 
 // Tim sach theo ma
@@ -163,6 +164,7 @@ void xoaSach() {
 
     cout << "\nXoa sach thanh cong!";
     ghiFileVanBan(ds, soSach);
+    ghiFileNhiPhan(ds, soSach);
 }
 
 // Menu
@@ -182,6 +184,8 @@ int main() {
         cout << "\n6. Hien thi Hash Table";
         cout << "\n7. Luu file txt";
         cout << "\n8. Doc lai file txt";
+        cout << "\n9. Luu file nhi phan";    
+        cout << "\n10. Doc file nhi phan";
         cout << "\n0. Thoat";
         cout << "\n======================================";
 
@@ -217,6 +221,14 @@ int main() {
         case 8:
             docFileVanBan(ds, soSach);
             dungLaiCauTruc();
+        case 9:                          // [MOI]
+            ghiFileNhiPhan(ds, soSach);
+            break;
+
+        case 10:                          // [MOI]
+            docFileNhiPhan(ds, soSach);
+            dungLaiCauTruc();
+            break;
         case 0:
             ghiFileVanBan(ds, soSach);
             cout << "\nKet thuc chuong trinh!";
