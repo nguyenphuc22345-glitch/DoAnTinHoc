@@ -11,9 +11,9 @@ struct AVLNode {
 };
 AVLNode* khoiTaoAVL()
 
-    {
-        return NULL;
-    }
+{
+    return NULL;
+}
 
 int height(AVLNode* p)
 {
@@ -31,6 +31,7 @@ int maxAVL(int a, int b)
 }
 void capNhatChieuCao(AVLNode* p)
 {
+    if (p != NULL)
     p->height = 1 + maxAVL(height(p->left), height(p->right));
 }
 
@@ -54,7 +55,7 @@ int bookCompare(Sach ds[], int a, int b)
         return -1;
     return 0;
 }
-AVLNode* rightRotate (AVLNode* y)
+AVLNode* rightRotate(AVLNode* y)
 {
     AVLNode* x = y->left;
     AVLNode* T2 = x->right;
@@ -64,7 +65,7 @@ AVLNode* rightRotate (AVLNode* y)
     capNhatChieuCao(x);
     return x;
 }
-AVLNode* leftRotate (AVLNode* x)
+AVLNode* leftRotate(AVLNode* x)
 {
     AVLNode* y = x->right;
     AVLNode* T2 = y->left;
@@ -85,7 +86,7 @@ AVLNode* themSach(AVLNode* node, Sach ds[], int stt)
         p->right = NULL;
         return p;
     }
-    int kq = bookCompare(ds,stt, node->stt);
+    int kq = bookCompare(ds, stt, node->stt);
     if (kq < 0)
         node->left = themSach(node->left, ds, stt);
     else if (kq > 0)
@@ -187,10 +188,10 @@ int timTheoTen(AVLNode* node, Sach ds[], string ten)
 }
 void duyetLNR(AVLNode* node, Sach ds[])
 {
-    if (node == NULL) 
+    if (node == NULL)
         return;
     duyetLNR(node->left, ds);
-    if (ds[node->stt].tonTai) 
+    if (ds[node->stt].tonTai)
         hienThi(ds[node->stt]);
     duyetLNR(node->right, ds);
 }
@@ -203,7 +204,6 @@ void clear(AVLNode* node)
     delete node;
 }
 
-
-
 #endif
+
 
