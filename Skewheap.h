@@ -55,7 +55,7 @@ int xemUuTienHeap(SkewNode* root) {
 
 	return root->stt;
 }
-int xoaUuTienSach(SkewNode* h, Sach ds[])
+int xoaUuTienSach(SkewNode*& h, Sach ds[])
 {
 	if (h == NULL)
 		return -1;
