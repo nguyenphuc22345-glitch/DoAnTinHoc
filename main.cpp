@@ -8,12 +8,13 @@
 
 using namespace std;
 
-#define MAX 100
+#define MAX 1000
 
 Sach ds[MAX];
+PhieuMuon dsMuon[MAX_PHIEU];
+int soPhieu = 0;
 int soSach = 0;
 
-// Khoi tao cac cau truc
 AVLNode* rootAVL = NULL;
 SkewNode* rootHeap = NULL;
 hashNode* bangBam[HASH_SIZE];
@@ -58,6 +59,9 @@ void themSach() {
     cout << "Tac gia: ";
     getline(cin, ds[i].tacGia);
 
+      cout << "The Loai: ";
+  getline(cin, ds[i].theLoai);
+    
     cout << "Nha xuat ban: ";
     getline(cin, ds[i].nhaXuatBan);
 
@@ -67,8 +71,8 @@ void themSach() {
     cout << "So luong: ";
     cin >> ds[i].soLuong;
 
-    cout << "Priority: ";
-    cin >> ds[i].Priority;
+    ds[i].Priority = 0;
+
 
     cin.ignore(1000, '\n');
     ds[i].tonTai = true;
@@ -78,23 +82,23 @@ void themSach() {
         return;
     }
 
-    // Them vao AVL
+    
     rootAVL = themSach(rootAVL, ds, i);
 
-    // Them vao Skew Heap
+    
     rootHeap = themSkewheap(rootHeap,ds, i);
 
-    // Them vao Hash Table
+    
     themhash(bangBam, ds, i);
 
     soSach++;
 
-    cout << "\nThem sach thanh cong!";
+    cout << "\nThem sach thanh cong!\n";
     ghiFileVanBan(ds, soSach);
     ghiFileNhiPhan(ds, soSach);
 }
 
-// Tim sach theo ma
+
 void timSach() {
     string ma;
 
@@ -122,8 +126,15 @@ void hienThiAVL() {
 
 // Hien thi sach theo Skew Heap
 void hienThiHeap() {
-    cout << "\n===== DANH SACH SACH THEO PRIORITY =====\n";
-    duyetSkewHeap(rootHeap, ds);
+        SkewNode* tam = NULL;   
+    for (int i = 0; i < soSach; i++)
+        if (ds[i].tonTai) tam = themSkewheap(tam, ds, i);
+
+    while (tam != NULL) {
+        int i = xoaUuTienSach(tam, ds);
+        hienThi(ds[i]);
+        cout << "\nPriority: " << ds[i].Priority << "\n";
+    }
 }
 
 // Hien thi bang bam
@@ -152,7 +163,7 @@ void xoaSach() {
 
     ds[i].tonTai = false;
 
-    // Tao lai Heap sau khi xoa sach
+    
     clearSH(rootHeap);
     rootHeap = taoLaiSkewHeap(ds, soSach);
 
@@ -167,30 +178,51 @@ void xoaSach() {
     ghiFileNhiPhan(ds, soSach);
 }
 
-// Menu
+void timTatCaTheoTen(AVLNode* node, const string& ten, int& dem) {
+    if (node == NULL) return;
+    int i = node->stt;
+    if (ten <= ds[i].tieuDe) timTatCaTheoTen(node->left, ten, dem);
+    if (ten == ds[i].tieuDe) { hienThi(ds[i]); cout << "\n"; dem++; }
+    if (ten >= ds[i].tieuDe) timTatCaTheoTen(node->right, ten, dem);
+}
+
+
+
+
 int main() {
     khoiTaoHash(bangBam);
     docFileVanBan(ds, soSach);
+    docFileMuonTra(dsMuon, soPhieu);
     dungLaiCauTruc();
     int chon;
 
     do {
-        cout << "\n\n========== QUAN LY THU VIEN ==========";
-        cout << "\n1. Them sach";
-        cout << "\n2. Tim sach theo ma";
-        cout << "\n3. Xoa sach";
-        cout << "\n4. Hien thi sach theo AVL";
-        cout << "\n5. Hien thi Skew Heap";
-        cout << "\n6. Hien thi Hash Table";
-        cout << "\n7. Luu file txt";
-        cout << "\n8. Doc lai file txt";
-        cout << "\n9. Luu file nhi phan";    
-        cout << "\n10. Doc file nhi phan";
-        cout << "\n0. Thoat";
-        cout << "\n======================================";
+         cout << "\n\n========== QUAN LY THU VIEN ==========";
+     cout << "\n1. Them sach";
+     cout << "\n2. Tim sach theo ma";
+     cout << "\n3. Tim sach theo ten ";
+     cout << "\n4. Xoa sach";
+     cout << "\n5. Hien thi sach theo AVL";
+     cout << "\n6. Hien thi Skew Heap";
+     cout << "\n7. Hien thi Hash Table";
+     cout << "\n8. Luu file txt";
+     cout << "\n9. Doc lai file txt";
+     cout << "\n10. Luu file nhi phan";    
+     cout << "\n11. Doc file nhi phan";
+     cout << "\n12. Muon sach";
+     cout << "\n13. Tra sach";
+     cout << "\n14. Danh sach phieu muon";
+     cout << "\n15. Xem Sach pho bien nhat (priority cao nhat) ";
+     cout << "\n0. Thoat";
+     cout << "\n======================================";
 
         cout << "\nNhap lua chon: ";
-        cin >> chon;
+
+        if (!(cin >> chon)) {
+      if (cin.eof()) break;
+      cin.clear();
+      chon = -1;
+        }   
         cin.ignore(1000, '\n');
 
         switch (chon) {
@@ -202,33 +234,68 @@ int main() {
             timSach();
             break;
 
-        case 3:
-            xoaSach();
-            break;
+         case 3: {
+      string ten;
+      int dem = 0;
+      cout << "Nhap ten sach: ";
+      getline(cin, ten);
+      timTatCaTheoTen(rootAVL, ten, dem);
+      if (dem == 0) cout << "\nKhong tim thay sach!";
+      break;
+  }
+  case 4:
+      xoaSach();
+      break;
 
-        case 4:
-            hienThiAVL();
-            break;
+  case 5:
+      hienThiAVL();
+      break;
 
-        case 5:
-            hienThiHeap();
-            break;
+  case 6:
+      hienThiHeap();
+      break;
 
-        case 6:
-            hienThiHashTable();
-            break;
-        case 7: ghiFileVanBan(ds, soSach); break;
-        case 8:
-            docFileVanBan(ds, soSach);
-            dungLaiCauTruc();
-        case 9:                          // [MOI]
-            ghiFileNhiPhan(ds, soSach);
-            break;
+  case 7:
+      hienThiHashTable();
+      break;
+  case 8: ghiFileVanBan(ds, soSach); break;
+  case 9:
+      docFileVanBan(ds, soSach);
+      dungLaiCauTruc();
+      break;
+  case 10:                          
+      ghiFileNhiPhan(ds, soSach);
+      break;
 
-        case 10:                          // [MOI]
-            docFileNhiPhan(ds, soSach);
-            dungLaiCauTruc();
-            break;
+  case 11:                          
+      docFileNhiPhan(ds, soSach);
+      dungLaiCauTruc();
+      break;
+  case 12:
+      muonSach(ds, soSach, dsMuon, soPhieu);
+      dungLaiCauTruc();
+      cout << "\n";
+      ghiFileVanBan(ds, soSach);
+      ghiFileNhiPhan(ds, soSach);
+      break;
+
+  case 13:
+      traSach(ds, soSach, dsMuon, soPhieu);
+      cout << "\n";
+      ghiFileVanBan(ds, soSach);
+      ghiFileNhiPhan(ds, soSach);
+      break;
+
+  case 14:
+      danhSachMuon(dsMuon, soPhieu);
+      break;
+ 
+  case 15: {
+      int i = xemUuTienHeap(rootHeap);
+      if (i == -1) cout << "\nThu vien trong!";
+      else hienThi(ds[i]);
+      break;
+  }
         case 0:
             ghiFileVanBan(ds, soSach);
             cout << "\nKet thuc chuong trinh!";
