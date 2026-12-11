@@ -49,9 +49,11 @@ void hienThi( const Sach& s){
 	cout<< "\nMa Sach: "<<s.maSach;
 	cout<<"\nTen Sach: "<<s.tieuDe;
 	cout<<"\nTac Gia: "<<s.TacGia;
+	cout << "\nThe Loai: " << s.theLoai;
 	cout<<"\nNha Xuat Ban: "<<s.nhaXuatBan;
 	cout<<"\nNam Phat Hanh: "<<s.namPhatHanh;
 	cout<<"\nSo Luong: "<<s.soLuong;
+	cout << "\nPriority : " << s.Priority << "\n";
 
 #endif
 }
