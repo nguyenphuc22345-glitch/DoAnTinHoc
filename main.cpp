@@ -111,11 +111,14 @@ void timSach() {
         cout << "\nKhong tim thay sach!";
         return;
     }
-
-    cout << "\nMa sach: " << ds[i].maSach;
-    cout << "\nTen sach: " << ds[i].tieuDe;
-    cout << "\nTac gia: " << ds[i].tacGia;
-    cout << "\nPriority: " << ds[i].Priority;
+   cout << "\nMa sach: " << ds[i].maSach;
+   cout << "\nTen sach: " << ds[i].tieuDe;
+   cout << "\nTac gia: " << ds[i].tacGia;
+   cout << "\nThe loai: " << ds[i].theLoai;
+   cout << "\nNha Xuat Ban: " << ds[i].nhaXuatBan;
+   cout << "\nNam xuat ban: " << ds[i].namPhatHanh;
+   cout << "\nSo luong: " << ds[i].soLuong;
+   cout << "\nPriority: " << ds[i].Priority;
 }
 
 // Hien thi sach theo AVL
