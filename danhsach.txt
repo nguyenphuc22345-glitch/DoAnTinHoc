@@ -1,0 +1,20 @@
+"S001" "Cau truc du lieu va giai thuat" "Nguyen Duc Nghia" "Tin hoc" "NXB Dai hoc Quoc gia" 2018 5 12
+"S002" "Lap trinh C++ co ban" "Pham Van At" "Tin hoc" "NXB Giao duc" 2015 8 20
+"S003" "Gioi thieu thuat toan" "Thomas H. Cormen" "Tin hoc" "NXB MIT Press" 2009 3 7
+"S004" "Co so du lieu" "Nguyen Tuan Dang" "Tin hoc" "NXB Khoa hoc va Ky thuat" 2017 6 9
+"S005" "Mang may tinh" "Andrew S. Tanenbaum" "Tin hoc" "NXB Pearson" 2013 4 5
+"S006" "Toan roi rac" "Nguyen Huu Anh" "Toan hoc" "NXB Giao duc" 2014 7 15
+"S007" "Giai tich 1" "Nguyen Dinh Tri" "Toan hoc" "NXB Giao duc" 2016 10 3
+"S008" "Dai so tuyen tinh" "Nguyen Huu Viet Hung" "Toan hoc" "NXB Dai hoc Quoc gia" 2012 6 6
+"S009" "De Men phieu luu ky" "To Hoai" "Thieu nhi" "NXB Kim Dong" 2019 12 25
+"S010" "Du ky" "Nguyen Du" "Van hoc" "NXB Van hoc" 2010 4 2
+"S011" "Truyen Kieu" "Nguyen Du" "Van hoc" "NXB Van hoc" 2005 2 4
+"S012" "Nha gia kim" "Paulo Coelho" "Tieu thuyet" "NXB Hoi Nha van" 2013 9 18
+"S013" "Dac nhan tam" "Dale Carnegie" "Ky nang song" "NXB Tong hop TP.HCM" 2016 11 30
+"S014" "Tuoi tre dang gia bao nhieu" "Rosie Nguyen" "Ky nang song" "NXB Hoi Nha van" 2016 7 11
+"S015" "Lich su Viet Nam" "Tran Trong Kim" "Lich su" "NXB Van hoc" 2008 3 1
+"S016" "Vat ly dai cuong" "Luong Duyen Binh" "Vat ly" "NXB Giao duc" 2011 5 9
+"S017" "Hoa hoc dai cuong" "Nguyen Duc Chung" "Hoa hoc" "NXB Giao duc" 2012 4 0
+"S018" "Cau truc du lieu va giai thuat" "Dinh Manh Tuong" "Tin hoc" "NXB Khoa hoc va Ky thuat" 2019 5 6
+"S019" "Kinh te vi mo" "N. Gregory Mankiw" "Kinh te" "NXB Cengage" 2014 3 3
+"S020" "Tieng Anh giao tiep" "Nguyen Thi Chi" "Ngoai ngu" "NXB Dai hoc Su pham" 2017 8 10
